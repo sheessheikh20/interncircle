@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow — Interactive To-Do List with LocalStorage persistence, filtering, and responsive dark/light UI.">
+  <title>TaskFlow — Interactive To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Task<span class="brand-accent">Flow</span></span>
+        <span class="mono badge-project">Project 02</span>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="todo-card" aria-labelledby="app-title">
+      <div class="todo-top">
+        <div>
+          <p class="kicker mono">LOCALSTORAGE PERSISTENT</p>
+          <h1 id="app-title">Daily Task Manager</h1>
+        </div>
+        <div class="progress-wrap" aria-label="Task completion progress">
+          <span id="progress-label" class="mono progress-text">0% done</span>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label for="todo-input" class="sr-only">Add a new task</label>
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="What needs to get done today? (Press / to focus)"
+          maxlength="140"
+        >
+        <button type="submit" class="btn-add">
+          <span>Add Task</span>
+          <span aria-hidden="true">+</span>
+        </button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="active">Active</button>
+          <button type="button" class="filter-btn" data-filter="done">Done</button>
+        </div>
+        <button type="button" id="clear-completed" class="btn-clear">Clear completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">No tasks here yet</p>
+        <p class="empty-sub">Add a task above or switch filters to view your list.</p>
+      </div>
+
+      <footer class="todo-footer">
+        <p id="task-count" class="task-count mono">0 tasks left</p>
+        <p class="storage-note mono">Saved locally in browser</p>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
