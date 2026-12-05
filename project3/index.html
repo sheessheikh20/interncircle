@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CloudPulse SaaS Pricing — Responsive three-tier pricing cards with Monthly/Yearly billing toggle, Popular badge ribbon, and accessible dark/light themes.">
+  <title>CloudPulse — Product Pricing Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Cloud<span class="brand-accent">Pulse</span></span>
+        <span class="mono badge-project">Project 03</span>
+      </div>
+      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="pricing-main">
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <div class="pricing-header">
+        <p class="kicker mono">TRANSPARENT PRICING</p>
+        <h2 id="pricing-heading">Simple plans that scale with your team</h2>
+        <p class="subtitle">Start free for 14 days. Switch between monthly and yearly billing anytime — save 20% on annual plans.</p>
+
+        <div class="billing-controls">
+          <div class="toggle-group" role="group" aria-label="Billing cycle">
+            <button type="button" id="monthly" class="toggle-btn active" aria-pressed="true">Monthly</button>
+            <button type="button" id="yearly" class="toggle-btn" aria-pressed="false">
+              <span>Yearly</span>
+              <span class="save-badge mono">Save 20%</span>
+            </button>
+          </div>
+          <p id="billing-note" class="billing-note mono">Billed monthly • Cancel anytime</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter Plan -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Starter</h3>
+            <p class="plan-desc">For solo developers and side projects getting off the ground.</p>
+          </div>
+
+          <div class="price-row">
+            <span class="currency">$</span>
+            <p class="price" data-monthly="15" data-yearly="144">15</p>
+            <span class="unit mono">per month</span>
+          </div>
+          <p class="annual-saving mono" data-saving="Save $36/year on annual billing" hidden></p>
+
+          <ul class="features">
+            <li>Up to 3 active projects</li>
+            <li>5 GB cloud asset storage</li>
+            <li>Automated SSL certificates</li>
+            <li>Community forum support</li>
+            <li>Basic usage analytics</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-secondary" data-plan="Starter">Get Started</button>
+        </article>
+
+        <!-- Pro Plan (Highlighted Popular) -->
+        <article class="card card-popular">
+          <span class="ribbon mono">Most Popular</span>
+          <div class="card-top">
+            <h3>Pro</h3>
+            <p class="plan-desc">Built for growing creators and production web applications.</p>
+          </div>
+
+          <div class="price-row">
+            <span class="currency">$</span>
+            <p class="price" data-monthly="39" data-yearly="374">39</p>
+            <span class="unit mono">per month</span>
+          </div>
+          <p class="annual-saving mono" data-saving="Save $94/year on annual billing" hidden></p>
+
+          <ul class="features">
+            <li>Unlimited active projects</li>
+            <li>50 GB high-speed edge storage</li>
+            <li>Custom domains &amp; preview links</li>
+            <li>Priority email &amp; chat support</li>
+            <li>Real-time performance metrics</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-primary" data-plan="Pro">Start 14-Day Free Trial</button>
+        </article>
+
+        <!-- Team Plan -->
+        <article class="card">
+          <span class="ribbon ribbon-alt mono">Best Value</span>
+          <div class="card-top">
+            <h3>Team</h3>
+            <p class="plan-desc">For engineering squads needing collaboration and compliance.</p>
+          </div>
+
+          <div class="price-row">
+            <span class="currency">$</span>
+            <p class="price" data-monthly="79" data-yearly="758">79</p>
+            <span class="unit mono">per month</span>
+          </div>
+          <p class="annual-saving mono" data-saving="Save $190/year on annual billing" hidden></p>
+
+          <ul class="features">
+            <li>Everything in Pro included</li>
+            <li>250 GB shared team storage</li>
+            <li>Role-based access &amp; SSO</li>
+            <li>Dedicated 24/7 SLA support</li>
+            <li>Audit logs &amp; team activity feed</li>
+          </ul>
+
+          <button type="button" class="cta-btn cta-secondary" data-plan="Team">Choose Team Plan</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>CloudPulse Pricing Component • Built with semantic HTML5, CSS Grid &amp; Vanilla JS</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
