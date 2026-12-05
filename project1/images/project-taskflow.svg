@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="TaskFlow To-Do App interface preview">
+  <rect width="640" height="360" fill="#f1f5f9"/>
+  <rect x="40" y="32" width="560" height="296" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="40" y="32" width="560" height="52" rx="16" fill="#0f172a"/>
+  <rect x="40" y="68" width="560" height="16" fill="#0f172a"/>
+  <circle cx="72" cy="58" r="7" fill="#ef4444"/>
+  <circle cx="96" cy="58" r="7" fill="#f59e0b"/>
+  <circle cx="120" cy="58" r="7" fill="#22c55e"/>
+  <text x="148" y="63" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#f8fafc">TaskFlow — Daily Planner</text>
+  <rect x="76" y="112" width="488" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="102" cy="134" r="10" fill="#2563eb"/>
+  <path d="M97 134l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <rect x="126" y="127" width="220" height="14" rx="4" fill="#0f172a" opacity="0.8"/>
+  <rect x="76" y="172" width="488" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="102" cy="194" r="10" fill="#2563eb"/>
+  <path d="M97 194l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <rect x="126" y="187" width="280" height="14" rx="4" fill="#0f172a" opacity="0.8"/>
+  <rect x="76" y="232" width="488" height="44" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <circle cx="102" cy="254" r="10" fill="none" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="126" y="247" width="180" height="14" rx="4" fill="#64748b" opacity="0.6"/>
+</svg>

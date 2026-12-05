@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal developer portfolio of Mohammad Shees — Fullstack Web Developer building fast, accessible, responsive web applications.">
+  <title>Mohammad Shees — Fullstack Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="brand" href="#about" aria-label="Mohammad Shees Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>shees<span class="brand-accent">.dev</span></span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="cmd-trigger" class="icon-btn cmd-btn" aria-label="Open quick command palette" title="Quick Menu (Ctrl+K)">
+          <span class="mono">⌘K</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & About Section -->
+    <section id="about" class="hero reveal">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono">Available for Fullstack Internships</span>
+          </div>
+          <h1>
+            Crafting fast, <span class="text-gradient">accessible</span> web experiences.
+          </h1>
+          <p class="intro">
+            Hi, I’m <strong>Mohammad Shees</strong> — a Fullstack Web Development intern focused on semantic HTML5, modern CSS Grid &amp; Flexbox, and clean JavaScript interfaces that work seamlessly on every screen.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <button type="button" id="copy-email-hero" class="btn btn-secondary">
+              <span>Copy Email</span>
+              <span class="mono badge-mini">shees@example.com</span>
+            </button>
+          </div>
+
+          <div class="hero-bento-stats" aria-label="Quick highlights">
+            <div class="stat-item">
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Semantic HTML5</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">320px+</span>
+              <span class="stat-label">Mobile-First Ready</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">AA+</span>
+              <span class="stat-label">Contrast &amp; Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="code-window" role="region" aria-label="Interactive developer profile snippet">
+            <div class="code-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="code-tabs" role="tablist" aria-label="Profile files">
+                <button type="button" class="code-tab active" role="tab" aria-selected="true" data-tab="profile">profile.json</button>
+                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="stack">stack.ts</button>
+              </div>
+            </div>
+            <div class="code-body">
+              <pre id="code-profile" class="code-panel active"><code>{
+  <span class="tok-key">"name"</span>: <span class="tok-str">"Mohammad Shees"</span>,
+  <span class="tok-key">"role"</span>: <span class="tok-str">"Fullstack Web Developer"</span>,
+  <span class="tok-key">"focus"</span>: [
+    <span class="tok-str">"Semantic HTML5"</span>,
+    <span class="tok-str">"Responsive CSS Grid"</span>,
+    <span class="tok-str">"Modern JavaScript"</span>
+  ],
+  <span class="tok-key">"openToWork"</span>: <span class="tok-bool">true</span>
+}</code></pre>
+              <pre id="code-stack" class="code-panel"><code><span class="tok-kw">export const</span> <span class="tok-key">coreStack</span> = {
+  markup: <span class="tok-str">"HTML5 &amp; ARIA"</span>,
+  layout: [<span class="tok-str">"Flexbox"</span>, <span class="tok-str">"CSS Grid"</span>],
+  breakpoints: [<span class="tok-str">"360px"</span>, <span class="tok-str">"768px"</span>, <span class="tok-str">"1280px"</span>],
+  versionControl: <span class="tok-str">"Git + GitHub Pages"</span>
+};</code></pre>
+            </div>
+            <div class="avatar-badge">
+              <img src="images/avatar.svg" alt="Illustrated developer avatar badge for Mohammad Shees" width="52" height="52">
+              <div>
+                <p class="avatar-name">Mohammad Shees</p>
+                <p class="avatar-meta mono">InternCircle • Project 01</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker mono">01 // CAPABILITIES</p>
+          <h2>Core Skills</h2>
+        </div>
+        <div class="filter-group" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+          <button type="button" class="filter-btn" data-filter="workflow">Workflow</button>
+        </div>
+      </div>
+
+      <ul class="cards skills-grid">
+        <li class="card skill-card" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-icon mono" aria-hidden="true">&lt;/&gt;</span>
+            <span class="skill-tag mono">Core</span>
+          </div>
+          <h3>HTML5 &amp; Semantic Markup</h3>
+          <p>Structuring accessible documents with landmark tags, clean heading hierarchy, and meaningful alt text.</p>
+          <div class="skill-meter" aria-label="Proficiency 95%">
+            <span style="width: 95%"></span>
+          </div>
+        </li>
+
+        <li class="card skill-card" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-icon mono" aria-hidden="true">#{}</span>
+            <span class="skill-tag mono">Layout</span>
+          </div>
+          <h3>CSS3 (Flexbox &amp; Grid)</h3>
+          <p>Crafting bento grids, fluid navigation bars, and themeable design systems using CSS custom properties.</p>
+          <div class="skill-meter" aria-label="Proficiency 92%">
+            <span style="width: 92%"></span>
+          </div>
+        </li>
+
+        <li class="card skill-card" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-icon mono" aria-hidden="true">[ ]</span>
+            <span class="skill-tag mono">Adaptive</span>
+          </div>
+          <h3>Responsive Web Design</h3>
+          <p>Engineering fluid layouts with relative units (`rem`, `%`, `clamp`) from 320px phones to 4K monitors.</p>
+          <div class="skill-meter" aria-label="Proficiency 90%">
+            <span style="width: 90%"></span>
+          </div>
+        </li>
+
+        <li class="card skill-card" data-category="frontend">
+          <div class="skill-top">
+            <span class="skill-icon mono" aria-hidden="true">JS</span>
+            <span class="skill-tag mono">Interactive</span>
+          </div>
+          <h3>JavaScript (ES6+)</h3>
+          <p>Building interactive UI controls, DOM state updates, keyboard shortcuts, and accessible modals.</p>
+          <div class="skill-meter" aria-label="Proficiency 85%">
+            <span style="width: 85%"></span>
+          </div>
+        </li>
+
+        <li class="card skill-card" data-category="workflow">
+          <div class="skill-top">
+            <span class="skill-icon mono" aria-hidden="true">git</span>
+            <span class="skill-tag mono">Deploy</span>
+          </div>
+          <h3>Git &amp; GitHub Pages</h3>
+          <p>Managing clean commit history, branching workflows, and zero-cost static hosting on GitHub Pages.</p>
+          <div class="skill-meter" aria-label="Proficiency 88%">
+            <span style="width: 88%"></span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker mono">02 // SELECTED WORK</p>
+          <h2>Featured Projects</h2>
+        </div>
+      </div>
+
+      <div class="cards projects-grid">
+        <article class="card project-card">
+          <div class="project-thumb">
+            <img src="images/project-taskflow.svg" alt="Preview of TaskFlow Daily Planner showing completed and pending tasks" width="640" height="360" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="pill mono">HTML5</span>
+              <span class="pill mono">CSS Grid</span>
+              <span class="pill mono">LocalStorage</span>
+            </div>
+            <h3>TaskFlow Daily Planner</h3>
+            <p>A lightweight task tracker built with semantic HTML, CSS Grid, and instant client-side persistence.</p>
+            <div class="project-actions">
+              <button type="button" class="btn-link project-preview-btn" data-project="taskflow">
+                Quick Preview →
+              </button>
+              <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <div class="project-thumb">
+            <img src="images/project-weather.svg" alt="Preview of WeatherPulse Dashboard showing current temperature and forecast cards" width="640" height="360" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="pill mono">Flexbox</span>
+              <span class="pill mono">Responsive</span>
+              <span class="pill mono">UI Design</span>
+            </div>
+            <h3>WeatherPulse Dashboard</h3>
+            <p>A responsive weather forecast interface featuring clean typography, high contrast, and adaptive cards.</p>
+            <div class="project-actions">
+              <button type="button" class="btn-link project-preview-btn" data-project="weather">
+                Quick Preview →
+              </button>
+              <a class="project-link" href="https://github.com" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker mono">03 // GET IN TOUCH</p>
+          <h2>Let’s Connect</h2>
+        </div>
+      </div>
+
+      <div class="contact-bento">
+        <div class="card contact-info-card">
+          <h3>Direct Channels</h3>
+          <p>Open to internship opportunities, code reviews, and web development collaborations.</p>
+          <ul class="contact-links">
+            <li>
+              <a href="mailto:shees@example.com">
+                <span>Email: shees@example.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                <span>GitHub Profile</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn Profile</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form id="contact-form" class="card contact-form" novalidate>
+          <h3>Send a Quick Message</h3>
+          <div class="form-row">
+            <label for="sender-name">Your Name</label>
+            <input id="sender-name" name="name" type="text" placeholder="e.g. Asha Verma" required>
+          </div>
+          <div class="form-row">
+            <label for="sender-email">Email Address</label>
+            <input id="sender-email" name="email" type="email" placeholder="asha@example.com" required>
+          </div>
+          <div class="form-row">
+            <label for="sender-message">Message</label>
+            <textarea id="sender-message" name="message" rows="3" placeholder="Hi Shees, let's collaborate on..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Mohammad Shees. Built with semantic HTML5, CSS3 &amp; Vanilla JS.</p>
+      <a href="#about" class="back-to-top" aria-label="Back to top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Project Title</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modal-img" src="" alt="" width="640" height="360">
+        <p id="modal-desc"></p>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-github" class="btn btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
+        <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div id="cmd-modal" class="modal" role="dialog" aria-modal="true" aria-label="Quick command palette" hidden>
+    <div class="modal-backdrop" data-close-cmd></div>
+    <div class="modal-dialog cmd-dialog">
+      <div class="cmd-header">
+        <span class="mono">Quick Navigation &amp; Actions</span>
+        <button type="button" class="icon-btn" data-close-cmd aria-label="Close command palette">Esc</button>
+      </div>
+      <ul class="cmd-list">
+        <li><button type="button" class="cmd-item" data-action="goto" data-target="#about"><span>Go to About</span><span class="mono">#about</span></button></li>
+        <li><button type="button" class="cmd-item" data-action="goto" data-target="#skills"><span>Go to Skills</span><span class="mono">#skills</span></button></li>
+        <li><button type="button" class="cmd-item" data-action="goto" data-target="#projects"><span>Go to Projects</span><span class="mono">#projects</span></button></li>
+        <li><button type="button" class="cmd-item" data-action="goto" data-target="#contact"><span>Go to Contact</span><span class="mono">#contact</span></button></li>
+        <li><button type="button" class="cmd-item" data-action="theme"><span>Toggle Dark / Light Theme</span><span class="mono">Theme</span></button></li>
+        <li><button type="button" class="cmd-item" data-action="copy-email"><span>Copy Email Address</span><span class="mono">shees@example.com</span></button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
