@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CloudPulse SaaS Pricing — Responsive three-tier pricing cards with Monthly/Yearly billing toggle, Popular badge ribbon, and accessible dark/light themes.">
-  <title>CloudPulse — Product Pricing Cards</title>
+  <meta name="description" content="CloudPulse SaaS Pricing — Responsive three-tier pricing cards with Monthly/Yearly billing toggle, feature comparison, and custom interactive checkout.">
+  <title>CloudPulse — Product Pricing &amp; Checkout</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -19,15 +19,18 @@
         <span>Cloud<span class="brand-accent">Pulse</span></span>
         <span class="mono badge-project">Project 03</span>
       </div>
-      <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <span id="active-sub-pill" class="mono active-sub-pill" hidden></span>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -128,12 +131,177 @@
           <button type="button" class="cta-btn cta-secondary" data-plan="Team">Choose Team Plan</button>
         </article>
       </div>
+
+      <!-- Expandable Feature Comparison Table -->
+      <div class="compare-wrap">
+        <button type="button" id="compare-toggle" class="compare-toggle" aria-expanded="false" aria-controls="compare-panel">
+          <span>Compare all plan features</span>
+          <span class="compare-arrow" aria-hidden="true">▾</span>
+        </button>
+
+        <div id="compare-panel" class="compare-panel" hidden>
+          <div class="table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Feature</th>
+                  <th scope="col">Starter</th>
+                  <th scope="col" class="col-popular">Pro</th>
+                  <th scope="col">Team</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Active Projects</th>
+                  <td>3</td>
+                  <td class="col-popular">Unlimited</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <th scope="row">Edge Storage</th>
+                  <td>5 GB</td>
+                  <td class="col-popular">50 GB</td>
+                  <td>250 GB</td>
+                </tr>
+                <tr>
+                  <th scope="row">Custom Domains</th>
+                  <td>1</td>
+                  <td class="col-popular">10</td>
+                  <td>Unlimited</td>
+                </tr>
+                <tr>
+                  <th scope="row">Role-Based Access &amp; SSO</th>
+                  <td>—</td>
+                  <td class="col-popular">—</td>
+                  <td>Included</td>
+                </tr>
+                <tr>
+                  <th scope="row">Support SLA</th>
+                  <td>Community</td>
+                  <td class="col-popular">Priority Chat</td>
+                  <td>24/7 Dedicated</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="app-footer">
-    <p>CloudPulse Pricing Component • Built with semantic HTML5, CSS Grid &amp; Vanilla JS</p>
+    <p>CloudPulse Pricing &amp; Custom Checkout • Built with semantic HTML5, CSS Grid &amp; Vanilla JS</p>
   </footer>
+
+  <!-- Custom Payment Gateway / Checkout Modal -->
+  <div id="checkout-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-backdrop" data-close-checkout></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="kicker mono">CLOUDPULSE PAY // SECURE CHECKOUT</p>
+          <h3 id="checkout-title">Complete your subscription</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-checkout aria-label="Close checkout">✕</button>
+      </div>
+
+      <!-- Step 1: Checkout Form -->
+      <div id="checkout-form-view">
+        <div class="order-summary">
+          <div class="summary-row">
+            <span>Selected Plan</span>
+            <strong id="summary-plan" class="mono">Pro (Monthly)</strong>
+          </div>
+          <div class="summary-row">
+            <label for="seat-count">Team Seats ($5/seat extra)</label>
+            <div class="seat-stepper">
+              <button type="button" id="seat-minus" class="step-btn" aria-label="Decrease seats">−</button>
+              <input id="seat-count" type="number" min="1" max="50" value="1" readonly>
+              <button type="button" id="seat-plus" class="step-btn" aria-label="Increase seats">+</button>
+            </div>
+          </div>
+          <div class="promo-row">
+            <label for="promo-input" class="sr-only">Promo code</label>
+            <input id="promo-input" type="text" placeholder="Promo code (try INTERN20)" maxlength="20">
+            <button type="button" id="apply-promo" class="btn-small">Apply</button>
+          </div>
+          <p id="promo-feedback" class="promo-feedback mono" hidden></p>
+          <div class="summary-row summary-total">
+            <span>Total Due Today</span>
+            <strong id="summary-total" class="mono">$39.00</strong>
+          </div>
+        </div>
+
+        <div class="pay-tabs" role="tablist" aria-label="Payment method">
+          <button type="button" class="pay-tab active" role="tab" aria-selected="true" data-method="card">Card</button>
+          <button type="button" class="pay-tab" role="tab" aria-selected="false" data-method="upi">UPI</button>
+          <button type="button" class="pay-tab" role="tab" aria-selected="false" data-method="invoice">Invoice</button>
+        </div>
+
+        <form id="payment-form" novalidate>
+          <div id="method-card" class="method-panel active">
+            <div class="form-field">
+              <label for="card-name">Cardholder Name</label>
+              <input id="card-name" type="text" placeholder="Mohammad Shees" required>
+            </div>
+            <div class="form-field">
+              <label for="card-number">Card Number</label>
+              <input id="card-number" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19" required>
+            </div>
+            <div class="form-split">
+              <div class="form-field">
+                <label for="card-expiry">Expiry (MM/YY)</label>
+                <input id="card-expiry" type="text" inputmode="numeric" placeholder="12/28" maxlength="5" required>
+              </div>
+              <div class="form-field">
+                <label for="card-cvc">CVC</label>
+                <input id="card-cvc" type="password" inputmode="numeric" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+          </div>
+
+          <div id="method-upi" class="method-panel" hidden>
+            <div class="form-field">
+              <label for="upi-id">UPI ID</label>
+              <input id="upi-id" type="text" placeholder="shees@okaxis">
+            </div>
+            <p class="method-hint mono">Instant verification via your UPI app (simulated).</p>
+          </div>
+
+          <div id="method-invoice" class="method-panel" hidden>
+            <div class="form-field">
+              <label for="invoice-email">Work / Billing Email</label>
+              <input id="invoice-email" type="email" placeholder="billing@company.com">
+            </div>
+            <p class="method-hint mono">Net-15 invoice will be generated immediately.</p>
+          </div>
+
+          <p id="payment-error" class="payment-error" role="alert" hidden></p>
+
+          <button type="submit" id="pay-submit-btn" class="cta-btn cta-primary pay-submit">
+            Pay $39.00 Now
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Payment Receipt View -->
+      <div id="checkout-receipt-view" class="receipt-view" hidden>
+        <div class="receipt-icon" aria-hidden="true">✓</div>
+        <h4>Payment Confirmed!</h4>
+        <p class="receipt-sub">Your CloudPulse subscription is now active (simulated demo transaction).</p>
+        <div class="receipt-box mono">
+          <div><span>Transaction ID</span><strong id="receipt-txn">TXN-CP-0000</strong></div>
+          <div><span>Plan</span><strong id="receipt-plan">Pro (Monthly)</strong></div>
+          <div><span>Method</span><strong id="receipt-method">Card</strong></div>
+          <div><span>Amount Paid</span><strong id="receipt-amount">$39.00</strong></div>
+        </div>
+        <div class="receipt-actions">
+          <button type="button" id="download-receipt" class="cta-btn cta-secondary">Download Receipt (.txt)</button>
+          <button type="button" class="cta-btn cta-primary" data-close-checkout>Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
