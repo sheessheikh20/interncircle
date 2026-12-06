@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CraftDesk — Mini E-Commerce Store with dynamic JS catalog, interactive shopping cart, INR totals, LocalStorage persistence, and demo checkout dialog.">
+  <title>CraftDesk — Mini E-Commerce Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Craft<span class="brand-accent">Desk</span></span>
+        <span class="mono badge-project">Project 05</span>
+      </div>
+
+      <div class="header-actions">
+        <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+          <span>Cart</span>
+          <span id="header-cart-count" class="mono cart-count-badge">0</span>
+        </a>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <section class="shop-hero">
+      <p class="kicker mono">MINI E-COMMERCE CAPSTONE</p>
+      <h1>Minimalist Workspace &amp; Tech Essentials</h1>
+      <p class="hero-sub">Free delivery on orders ₹500 and above. All prices and items are demonstration data persisted in your browser.</p>
+
+      <div class="shop-controls">
+        <div class="search-wrap">
+          <label for="search-input" class="sr-only">Search products</label>
+          <input id="search-input" type="search" placeholder="Search products (e.g. Lamp, Notebook, Hub)...">
+        </div>
+        <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category"></div>
+      </div>
+    </section>
+
+    <div class="shop-layout">
+      <!-- Product Catalogue -->
+      <section aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading" class="section-title">Product Catalogue</h2>
+        <div id="product-grid" class="product-grid"></div>
+        <p id="no-products" class="empty-note" hidden>No products match your search or category filter.</p>
+      </section>
+
+      <!-- Shopping Cart -->
+      <aside id="cart-section" class="cart-panel" aria-labelledby="cart-heading">
+        <div class="cart-header">
+          <h2 id="cart-heading" class="section-title">Your Cart</h2>
+          <button type="button" id="clear-cart-btn" class="btn-clear" disabled>Clear</button>
+        </div>
+
+        <div id="delivery-banner" class="delivery-banner mono">
+          Add ₹500.00 to unlock FREE delivery
+        </div>
+
+        <div id="cart-empty" class="cart-empty">
+          <p class="empty-title">Your cart is empty</p>
+          <p class="empty-sub">Add items from the catalogue to see live totals.</p>
+        </div>
+
+        <div id="cart-table-wrap" class="table-wrap" hidden>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Qty</th>
+                <th scope="col">Total</th>
+                <th scope="col"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal" class="mono">₹0.00</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery Fee</span>
+            <span id="delivery" class="mono">₹0.00</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Grand Total</span>
+            <strong id="total" class="mono">₹0.00</strong>
+          </div>
+        </div>
+
+        <button type="button" id="checkout-btn" class="btn-primary btn-full" disabled>
+          Preview Checkout
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>CraftDesk Demo Store • Built with Semantic HTML5, CSS Grid &amp; Vanilla JS</p>
+  </footer>
+
+  <!-- Native <dialog> Checkout Preview (Demonstration Only - No Payment) -->
+  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <p class="kicker mono">DEMONSTRATION ONLY • NO PAYMENT TAKEN</p>
+        <h3 id="dialog-title">Order Summary Preview</h3>
+      </div>
+      <button type="button" id="close-dialog" class="icon-btn" aria-label="Close checkout preview">✕</button>
+    </div>
+
+    <div id="dialog-body" class="dialog-body">
+      <ul id="dialog-items" class="dialog-items"></ul>
+      <div class="totals-box">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="dialog-subtotal" class="mono">₹0.00</span>
+        </div>
+        <div class="total-row">
+          <span>Delivery</span>
+          <span id="dialog-delivery" class="mono">₹0.00</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Demo Total</span>
+          <strong id="dialog-total" class="mono">₹0.00</strong>
+        </div>
+      </div>
+      <p class="demo-notice mono">This is a practice checkout preview. No real order is placed and no payment details are collected.</p>
+      <div class="dialog-actions">
+        <button type="button" id="confirm-demo-btn" class="btn-primary">Confirm Demo Order</button>
+        <button type="button" id="cancel-demo-btn" class="btn-secondary">Back to Cart</button>
+      </div>
+    </div>
+
+    <div id="dialog-success" class="dialog-success" hidden>
+      <div class="success-badge" aria-hidden="true">✓</div>
+      <h4>Demo Order Recorded!</h4>
+      <p id="demo-order-id" class="mono order-id"></p>
+      <p class="demo-notice">Your demonstration order summary was confirmed and the cart has been cleared.</p>
+      <button type="button" id="done-demo-btn" class="btn-primary btn-full">Continue Shopping</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
