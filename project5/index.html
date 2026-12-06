@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CraftDesk — Mini E-Commerce Store with dynamic JS catalog, interactive shopping cart, INR totals, LocalStorage persistence, and demo checkout dialog.">
-  <title>CraftDesk — Mini E-Commerce Store</title>
+  <meta name="description" content="CraftDesk — Modern E-Commerce Storefront with catalog sorting, wishlist, quick-view variants, slide-over cart drawer, promo codes, and demo order history.">
+  <title>CraftDesk — Modern Workspace Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -12,19 +12,37 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="promo-strip mono">
+    Free Delivery on orders ₹500+ • Use code <strong>CRAFT10</strong> for 10% off (Demo Store)
+  </div>
+
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
+      <a href="#top" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Craft<span class="brand-accent">Desk</span></span>
-        <span class="mono badge-project">Project 05</span>
+      </a>
+
+      <div class="header-search">
+        <label for="search-input" class="sr-only">Search products</label>
+        <input id="search-input" type="search" placeholder="Search lamps, stands, notebooks, cables...">
       </div>
 
       <div class="header-actions">
-        <a href="#cart-section" class="cart-pill" aria-label="Jump to shopping cart">
+        <button type="button" id="orders-btn" class="nav-action-btn" title="View Demo Order History">
+          <span>Orders</span>
+          <span id="orders-count" class="mono count-pill">0</span>
+        </button>
+
+        <button type="button" id="wishlist-filter-btn" class="nav-action-btn" aria-pressed="false" title="View Wishlist">
+          <span aria-hidden="true">♥</span>
+          <span id="wishlist-count" class="mono count-pill">0</span>
+        </button>
+
+        <button type="button" id="cart-open-btn" class="cart-pill" aria-label="Open shopping cart">
           <span>Cart</span>
           <span id="header-cart-count" class="mono cart-count-badge">0</span>
-        </a>
+        </button>
 
         <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle Dark/Light theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -39,43 +57,89 @@
     </div>
   </header>
 
-  <main class="shop-main">
-    <section class="shop-hero">
-      <p class="kicker mono">MINI E-COMMERCE CAPSTONE</p>
-      <h1>Minimalist Workspace &amp; Tech Essentials</h1>
-      <p class="hero-sub">Free delivery on orders ₹500 and above. All prices and items are demonstration data persisted in your browser.</p>
-
-      <div class="shop-controls">
-        <div class="search-wrap">
-          <label for="search-input" class="sr-only">Search products</label>
-          <input id="search-input" type="search" placeholder="Search products (e.g. Lamp, Notebook, Hub)...">
+  <main id="top" class="shop-main">
+    <!-- Storefront Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <span class="kicker mono">NEW SEASON COLLECTION • PROJECT 05</span>
+        <h1>Upgrade Your Daily Workspace</h1>
+        <p>Curated desk gear, precision stationery, and USB-C essentials engineered for clean setups.</p>
+        <div class="hero-cta-row">
+          <a href="#catalog-section" class="btn-primary">Shop Catalogue</a>
+          <button type="button" id="hero-bestseller-btn" class="btn-secondary">Filter Bestsellers</button>
         </div>
-        <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <strong class="mono">₹500+</strong>
+          <span>Free Express Delivery</span>
+        </div>
+        <div class="trust-card">
+          <strong class="mono">4.8 ★</strong>
+          <span>Average Store Rating</span>
+        </div>
+        <div class="trust-card">
+          <strong class="mono">DEMO</strong>
+          <span>Safe Practice Storefront</span>
+        </div>
       </div>
     </section>
 
-    <div class="shop-layout">
-      <!-- Product Catalogue -->
-      <section aria-labelledby="catalog-heading">
-        <h2 id="catalog-heading" class="section-title">Product Catalogue</h2>
-        <div id="product-grid" class="product-grid"></div>
-        <p id="no-products" class="empty-note" hidden>No products match your search or category filter.</p>
-      </section>
+    <!-- Toolbar: Categories + Sort -->
+    <section id="catalog-section" class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="catalog-toolbar">
+        <div class="toolbar-left">
+          <h2 id="catalog-heading" class="section-title">All Products</h2>
+          <span id="results-count" class="mono results-count">10 items</span>
+        </div>
 
-      <!-- Shopping Cart -->
-      <aside id="cart-section" class="cart-panel" aria-labelledby="cart-heading">
-        <div class="cart-header">
-          <h2 id="cart-heading" class="section-title">Your Cart</h2>
+        <div class="toolbar-right">
+          <div id="category-filters" class="category-filters" role="group" aria-label="Filter by category"></div>
+          <label for="sort-select" class="sr-only">Sort products</label>
+          <select id="sort-select" class="sort-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+      <p id="no-products" class="empty-note" hidden>No products match your search or selected filters.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>CraftDesk E-Commerce Demo • Built with Semantic HTML5, CSS Grid &amp; Vanilla JS</p>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="cart-heading" hidden>
+    <div class="drawer-backdrop" data-close-cart></div>
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cart-heading">Shopping Cart</h2>
+          <p id="drawer-item-label" class="mono drawer-sub">0 items</p>
+        </div>
+        <div class="drawer-head-actions">
           <button type="button" id="clear-cart-btn" class="btn-clear" disabled>Clear</button>
+          <button type="button" class="icon-btn" data-close-cart aria-label="Close cart">✕</button>
         </div>
+      </div>
 
-        <div id="delivery-banner" class="delivery-banner mono">
-          Add ₹500.00 to unlock FREE delivery
+      <div class="delivery-progress-wrap">
+        <p id="delivery-banner" class="delivery-banner mono">Add ₹500.00 to unlock FREE delivery</p>
+        <div class="progress-track">
+          <div id="delivery-fill" class="progress-fill" style="width: 0%"></div>
         </div>
+      </div>
 
+      <div class="drawer-body">
         <div id="cart-empty" class="cart-empty">
           <p class="empty-title">Your cart is empty</p>
-          <p class="empty-sub">Add items from the catalogue to see live totals.</p>
+          <p class="empty-sub">Add products from the store to calculate totals.</p>
         </div>
 
         <div id="cart-table-wrap" class="table-wrap" hidden>
@@ -91,11 +155,24 @@
             <tbody id="cart-body"></tbody>
           </table>
         </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="promo-row">
+          <label for="promo-input" class="sr-only">Promo code</label>
+          <input id="promo-input" type="text" placeholder="Promo code (try CRAFT10)" maxlength="16">
+          <button type="button" id="apply-promo-btn" class="btn-small">Apply</button>
+        </div>
+        <p id="promo-feedback" class="promo-feedback mono" hidden></p>
 
         <div class="totals-box">
           <div class="total-row">
             <span>Subtotal</span>
             <span id="subtotal" class="mono">₹0.00</span>
+          </div>
+          <div id="discount-row" class="total-row discount-row" hidden>
+            <span>Discount</span>
+            <span id="discount-val" class="mono">-₹0.00</span>
           </div>
           <div class="total-row">
             <span>Delivery Fee</span>
@@ -108,18 +185,36 @@
         </div>
 
         <button type="button" id="checkout-btn" class="btn-primary btn-full" disabled>
-          Preview Checkout
+          Proceed to Demo Checkout
         </button>
-      </aside>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <dialog id="quickview-dialog" class="modal-dialog" aria-labelledby="qv-title">
+    <div class="dialog-header">
+      <span id="qv-cat" class="product-cat mono">Category</span>
+      <button type="button" id="qv-close" class="icon-btn" aria-label="Close quick view">✕</button>
     </div>
-  </main>
+    <div class="qv-body">
+      <div id="qv-art" class="qv-art"></div>
+      <div class="qv-info">
+        <h3 id="qv-title">Product Name</h3>
+        <p id="qv-rating" class="mono qv-rating"></p>
+        <p id="qv-price" class="qv-price mono"></p>
+        <p id="qv-desc" class="qv-desc"></p>
+        <div class="qv-variants">
+          <span class="variant-label">Finish:</span>
+          <div id="qv-variant-btns" class="variant-btns"></div>
+        </div>
+        <button type="button" id="qv-add-btn" class="btn-primary btn-full">Add to Cart</button>
+      </div>
+    </div>
+  </dialog>
 
-  <footer class="app-footer">
-    <p>CraftDesk Demo Store • Built with Semantic HTML5, CSS Grid &amp; Vanilla JS</p>
-  </footer>
-
-  <!-- Native <dialog> Checkout Preview (Demonstration Only - No Payment) -->
-  <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="dialog-title">
+  <!-- Native <dialog> Checkout Preview (Demo Only - No Payment) -->
+  <dialog id="checkout-dialog" class="modal-dialog" aria-labelledby="dialog-title">
     <div class="dialog-header">
       <div>
         <p class="kicker mono">DEMONSTRATION ONLY • NO PAYMENT TAKEN</p>
@@ -128,12 +223,31 @@
       <button type="button" id="close-dialog" class="icon-btn" aria-label="Close checkout preview">✕</button>
     </div>
 
-    <div id="dialog-body" class="dialog-body">
+    <div id="dialog-body">
       <ul id="dialog-items" class="dialog-items"></ul>
+
+      <form id="demo-address-form" class="address-form" novalidate>
+        <p class="address-heading">Demo Delivery Details (No payment/card details required)</p>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="ship-name">Full Name</label>
+            <input id="ship-name" type="text" placeholder="Mohammad Shees" required>
+          </div>
+          <div class="form-field">
+            <label for="ship-city">City &amp; Pincode</label>
+            <input id="ship-city" type="text" placeholder="Pune, 411001" required>
+          </div>
+        </div>
+      </form>
+
       <div class="totals-box">
         <div class="total-row">
           <span>Subtotal</span>
           <span id="dialog-subtotal" class="mono">₹0.00</span>
+        </div>
+        <div id="dialog-discount-row" class="total-row discount-row" hidden>
+          <span>Discount</span>
+          <span id="dialog-discount" class="mono">-₹0.00</span>
         </div>
         <div class="total-row">
           <span>Delivery</span>
@@ -144,20 +258,34 @@
           <strong id="dialog-total" class="mono">₹0.00</strong>
         </div>
       </div>
-      <p class="demo-notice mono">This is a practice checkout preview. No real order is placed and no payment details are collected.</p>
+
+      <p id="checkout-error" class="checkout-error" role="alert" hidden></p>
+
       <div class="dialog-actions">
-        <button type="button" id="confirm-demo-btn" class="btn-primary">Confirm Demo Order</button>
-        <button type="button" id="cancel-demo-btn" class="btn-secondary">Back to Cart</button>
+        <button type="button" id="confirm-demo-btn" class="btn-primary btn-full">Place Demo Order</button>
+        <button type="button" id="cancel-demo-btn" class="btn-secondary btn-full">Back to Cart</button>
       </div>
     </div>
 
     <div id="dialog-success" class="dialog-success" hidden>
       <div class="success-badge" aria-hidden="true">✓</div>
-      <h4>Demo Order Recorded!</h4>
+      <h4>Demo Order Placed!</h4>
       <p id="demo-order-id" class="mono order-id"></p>
-      <p class="demo-notice">Your demonstration order summary was confirmed and the cart has been cleared.</p>
+      <p class="demo-notice">Saved to your local Demo Order History. No real payment was processed.</p>
       <button type="button" id="done-demo-btn" class="btn-primary btn-full">Continue Shopping</button>
     </div>
+  </dialog>
+
+  <!-- Demo Order History Modal -->
+  <dialog id="orders-dialog" class="modal-dialog" aria-labelledby="orders-title">
+    <div class="dialog-header">
+      <div>
+        <p class="kicker mono">LOCALSTORAGE ORDER LOG</p>
+        <h3 id="orders-title">Demo Order History</h3>
+      </div>
+      <button type="button" id="orders-close" class="icon-btn" aria-label="Close order history">✕</button>
+    </div>
+    <div id="orders-list" class="orders-list"></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
