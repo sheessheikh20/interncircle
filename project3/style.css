@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Theme Tokens (WCAG AA+ Contrast in Dark & Light Modes)
-   ========================================================================== */
+/* Theme Tokens (WCAG AA+ Contrast in Dark & Light Modes) */
 :root {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -48,9 +46,7 @@
   --grid-dot: rgba(15, 23, 42, 0.08);
 }
 
-/* ==========================================================================
-   Base & Accessibility
-   ========================================================================== */
+/* Base & Accessibility */
 *,
 *::before,
 *::after {
@@ -84,9 +80,7 @@ body {
   border-radius: 8px;
 }
 
-/* ==========================================================================
-   Header
-   ========================================================================== */
+/* Header */
 .app-header {
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
@@ -155,9 +149,7 @@ body {
   display: none;
 }
 
-/* ==========================================================================
-   Pricing Section & Billing Toggle
-   ========================================================================== */
+/* Pricing Section & Billing Toggle */
 .pricing-main {
   flex: 1;
   width: 100%;
@@ -258,9 +250,7 @@ h2 {
   color: var(--ink-muted);
 }
 
-/* ==========================================================================
-   3-Column Pricing Grid & Cards
-   ========================================================================== */
+/* 3-Column Pricing Grid & Cards */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -389,7 +379,7 @@ h2 {
 }
 
 .features li::before {
-  content: "✓";
+  content: "OK";
   position: absolute;
   left: 0;
   top: 0;
@@ -433,9 +423,7 @@ h2 {
   background: var(--brand-soft);
 }
 
-/* ==========================================================================
-   Footer & Toast
-   ========================================================================== */
+/* Footer & Toast */
 .app-footer {
   border-top: 1px solid var(--border);
   text-align: center;
@@ -462,9 +450,7 @@ h2 {
   z-index: 50;
 }
 
-/* ==========================================================================
-   Responsive Breakpoint (< 800px: Stack Single Column + Popular First)
-   ========================================================================== */
+/* Responsive Breakpoint (< 800px: Stack Single Column + Popular First) */
 @media (max-width: 800px) {
   .pricing-main {
     padding: 2.25rem 1rem 3rem;
@@ -502,9 +488,7 @@ h2 {
   }
 }
 
-/* ==========================================================================
-   Reduced Motion Support
-   ========================================================================== */
+/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   .card,
   .cta-btn,
@@ -522,9 +506,7 @@ h2 {
 }
 
 
-/* ==========================================================================
-   Header Active Subscription Badge & Comparison Table
-   ========================================================================== */
+/* Header Active Subscription Badge & Comparison Table */
 .header-actions {
   display: flex;
   align-items: center;
@@ -614,9 +596,7 @@ h2 {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   Custom Payment Gateway Modal
-   ========================================================================== */
+/* Custom Payment Gateway Modal */
 .modal[hidden] {
   display: none;
 }

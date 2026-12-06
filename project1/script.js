@@ -2,9 +2,7 @@
   const root = document.documentElement;
   const EMAIL = "shees@example.com";
 
-  // --------------------------------------------------------------------------
   // Toast Helper
-  // --------------------------------------------------------------------------
   const toastEl = document.getElementById("toast");
   let toastTimer;
 
@@ -18,9 +16,7 @@
     }, 2600);
   }
 
-  // --------------------------------------------------------------------------
   // Dark / Light Theme Toggle (persisted in localStorage)
-  // --------------------------------------------------------------------------
   const themeToggle = document.getElementById("theme-toggle");
   const savedTheme = localStorage.getItem("portfolio-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
@@ -44,9 +40,7 @@
     themeToggle.addEventListener("click", toggleTheme);
   }
 
-  // --------------------------------------------------------------------------
   // Mobile Navigation Drawer
-  // --------------------------------------------------------------------------
   const menuToggle = document.getElementById("menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
 
@@ -67,9 +61,7 @@
     });
   }
 
-  // --------------------------------------------------------------------------
   // Interactive Hero Code Card Tabs
-  // --------------------------------------------------------------------------
   const codeTabs = document.querySelectorAll(".code-tab");
   const codePanels = document.querySelectorAll(".code-panel");
 
@@ -86,9 +78,7 @@
     });
   });
 
-  // --------------------------------------------------------------------------
   // Interactive Skills Filter
-  // --------------------------------------------------------------------------
   const filterBtns = document.querySelectorAll(".filter-btn");
   const skillCards = document.querySelectorAll(".skill-card");
 
@@ -103,9 +93,7 @@
     });
   });
 
-  // --------------------------------------------------------------------------
   // Copy Email Button
-  // --------------------------------------------------------------------------
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(EMAIL);
@@ -120,9 +108,7 @@
     copyEmailBtn.addEventListener("click", copyEmail);
   }
 
-  // --------------------------------------------------------------------------
   // Project Quick-Preview Modal
-  // --------------------------------------------------------------------------
   const projectData = {
     taskflow: {
       title: "TaskFlow Daily Planner",
@@ -179,9 +165,7 @@
     el.addEventListener("click", closeProjectModal);
   });
 
-  // --------------------------------------------------------------------------
   // Command Palette (Ctrl+K / Cmd+K)
-  // --------------------------------------------------------------------------
   const cmdModal = document.getElementById("cmd-modal");
   const cmdTrigger = document.getElementById("cmd-trigger");
 
@@ -228,9 +212,7 @@
     }
   });
 
-  // --------------------------------------------------------------------------
   // Contact Form Validation & Friendly Feedback
-  // --------------------------------------------------------------------------
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
     contactForm.addEventListener("submit", (e) => {
@@ -249,9 +231,7 @@
     });
   }
 
-  // --------------------------------------------------------------------------
   // Scroll Reveal & Active Nav Highlighting
-  // --------------------------------------------------------------------------
   const revealEls = document.querySelectorAll(".reveal");
   const navLinks = document.querySelectorAll(".nav-link");
 

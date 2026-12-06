@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Theme Tokens (High-Contrast Dark & Light Modes)
-   ========================================================================== */
+/* Theme Tokens (High-Contrast Dark & Light Modes) */
 :root {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -49,9 +47,7 @@
   --grid-dot: rgba(15, 23, 42, 0.08);
 }
 
-/* ==========================================================================
-   Base & Accessibility
-   ========================================================================== */
+/* Base & Accessibility */
 *,
 *::before,
 *::after {
@@ -94,9 +90,7 @@ body {
   border-radius: 8px;
 }
 
-/* ==========================================================================
-   Header
-   ========================================================================== */
+/* Header */
 .app-header {
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
@@ -165,9 +159,7 @@ body {
   display: none;
 }
 
-/* ==========================================================================
-   Main To-Do Card
-   ========================================================================== */
+/* Main To-Do Card */
 .app-main {
   max-width: 720px;
   margin: 0 auto;
@@ -494,9 +486,7 @@ h1 {
   z-index: 50;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Mobile 320px-640px)
-   ========================================================================== */
+/* Responsive Breakpoints (Mobile 320px-640px) */
 @media (max-width: 600px) {
   .app-main {
     padding: 1.25rem 0.85rem 2.5rem;

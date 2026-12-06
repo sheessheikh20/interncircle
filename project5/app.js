@@ -239,9 +239,7 @@
   let qvProductId = null;
   let toastTimer;
 
-  // --------------------------------------------------------------------------
   // Helpers & Storage
-  // --------------------------------------------------------------------------
   function loadJSON(key, fallback) {
     try {
       const parsed = JSON.parse(localStorage.getItem(key));
@@ -301,9 +299,7 @@
     return svg;
   }
 
-  // --------------------------------------------------------------------------
   // Cart State & Totals (reduce + find)
-  // --------------------------------------------------------------------------
   function saveCart() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     renderCart();
@@ -379,9 +375,7 @@
     };
   }
 
-  // --------------------------------------------------------------------------
   // Wishlist
-  // --------------------------------------------------------------------------
   function toggleWishlist(id) {
     const numId = Number(id);
     if (wishlist.includes(numId)) {
@@ -396,9 +390,7 @@
     renderCatalogue();
   }
 
-  // --------------------------------------------------------------------------
   // Render Categories, Catalogue, Cart & Orders
-  // --------------------------------------------------------------------------
   function renderCategories() {
     const categories = ["All", ...new Set(products.map((p) => p.category))];
     categoryFiltersEl.innerHTML = "";
@@ -466,7 +458,7 @@
       wishBtn.className = `wish-btn${isWished ? " active" : ""}`;
       wishBtn.dataset.wishId = String(p.id);
       wishBtn.setAttribute("aria-label", isWished ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`);
-      wishBtn.textContent = isWished ? "♥" : "♡";
+      wishBtn.textContent = isWished ? "Saved" : "Save";
 
       topBar.append(badge, wishBtn);
 
@@ -483,7 +475,7 @@
       cat.textContent = p.category;
       const rating = document.createElement("span");
       rating.className = "product-rating mono";
-      rating.textContent = `★ ${p.rating} (${p.reviews})`;
+      rating.textContent = `* ${p.rating} (${p.reviews})`;
       metaRow.append(cat, rating);
 
       const nameBtn = document.createElement("button");
@@ -598,7 +590,7 @@
       del.dataset.action = "remove";
       del.dataset.id = id;
       del.setAttribute("aria-label", `Remove ${product.name}`);
-      del.textContent = "✕";
+      del.textContent = "X";
       delTd.appendChild(del);
 
       tr.append(nameTd, qtyTd, totalTd, delTd);
@@ -612,16 +604,14 @@
     totalEl.textContent = formatINR(t.total);
   }
 
-  // --------------------------------------------------------------------------
   // Quick View, Cart Drawer, Promo & Checkout Dialog
-  // --------------------------------------------------------------------------
   function openQuickView(id) {
     const p = products.find((x) => x.id === Number(id));
     if (!p) return;
     qvProductId = p.id;
     qvCat.textContent = p.category;
     qvTitle.textContent = p.name;
-    qvRating.textContent = `★ ${p.rating} (${p.reviews} reviews)`;
+    qvRating.textContent = `* ${p.rating} (${p.reviews} reviews)`;
     qvPrice.textContent = formatINR(p.price);
     qvDesc.textContent = p.description;
     qvArt.innerHTML = "";
@@ -811,7 +801,7 @@
 
         const meta = document.createElement("p");
         meta.className = "empty-sub";
-        meta.textContent = `${o.date} • ${o.items} items • ${o.recipient}`;
+        meta.textContent = `${o.date} | ${o.items} items | ${o.recipient}`;
         card.append(top, meta);
         ordersListEl.appendChild(card);
       });

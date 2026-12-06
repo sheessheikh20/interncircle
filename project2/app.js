@@ -19,9 +19,7 @@
   let currentFilter = "all";
   let toastTimer;
 
-  // --------------------------------------------------------------------------
   // Toast Notification
-  // --------------------------------------------------------------------------
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -32,9 +30,7 @@
     }, 2200);
   }
 
-  // --------------------------------------------------------------------------
   // LocalStorage Persistence (Safe against corrupted JSON)
-  // --------------------------------------------------------------------------
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -57,9 +53,7 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
   }
 
-  // --------------------------------------------------------------------------
   // Render UI from State Array
-  // --------------------------------------------------------------------------
   function getFilteredTasks() {
     if (currentFilter === "active") return tasks.filter((t) => !t.done);
     if (currentFilter === "done") return tasks.filter((t) => t.done);
@@ -83,7 +77,7 @@
         "aria-label",
         task.done ? `Mark "${task.text}" as active` : `Mark "${task.text}" as complete`
       );
-      toggleBtn.textContent = task.done ? "✓" : "";
+      toggleBtn.textContent = task.done ? "OK" : "";
 
       const label = document.createElement("span");
       label.className = "task-text";
@@ -112,9 +106,7 @@
     clearBtn.disabled = completed === 0;
   }
 
-  // --------------------------------------------------------------------------
   // Event Listeners
-  // --------------------------------------------------------------------------
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = input.value.trim();

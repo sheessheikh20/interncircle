@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Theme Tokens (High-Contrast Dark & Light Modes)
-   ========================================================================== */
+/* Theme Tokens (High-Contrast Dark & Light Modes) */
 :root {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -49,9 +47,7 @@
   --grid-dot: rgba(15, 23, 42, 0.08);
 }
 
-/* ==========================================================================
-   Base & Accessibility
-   ========================================================================== */
+/* Base & Accessibility */
 *,
 *::before,
 *::after {
@@ -96,9 +92,7 @@ body {
   border-radius: 8px;
 }
 
-/* ==========================================================================
-   Header
-   ========================================================================== */
+/* Header */
 .app-header {
   border-bottom: 1px solid var(--border);
   background: var(--bg-card);
@@ -196,9 +190,7 @@ body {
   display: none;
 }
 
-/* ==========================================================================
-   Main Search & Status
-   ========================================================================== */
+/* Main Search & Status */
 .weather-main {
   flex: 1;
   width: 100%;
@@ -338,9 +330,7 @@ h1 {
   color: var(--brand-text);
 }
 
-/* ==========================================================================
-   Current Weather Bento Card
-   ========================================================================== */
+/* Current Weather Bento Card */
 .current-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -421,9 +411,7 @@ h1 {
   color: var(--ink);
 }
 
-/* ==========================================================================
-   5-Day Forecast Grid
-   ========================================================================== */
+/* 5-Day Forecast Grid */
 .forecast-title {
   margin: 0 0 1rem;
   font-family: var(--font-display);
@@ -490,9 +478,7 @@ h1 {
   font-weight: 500;
 }
 
-/* ==========================================================================
-   Footer & Responsive Breakpoints
-   ========================================================================== */
+/* Footer & Responsive Breakpoints */
 .app-footer {
   border-top: 1px solid var(--border);
   text-align: center;

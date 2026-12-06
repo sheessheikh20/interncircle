@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CraftDesk — Modern E-Commerce Storefront with catalog sorting, wishlist, quick-view variants, slide-over cart drawer, promo codes, and demo order history.">
-  <title>CraftDesk — Modern Workspace Store</title>
+  <meta name="description" content="CraftDesk - Modern E-Commerce Storefront with catalog sorting, wishlist, quick-view variants, slide-over cart drawer, promo codes, and demo order history.">
+  <title>CraftDesk - Modern Workspace Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 </head>
 <body>
   <div class="promo-strip mono">
-    Free Delivery on orders ₹500+ • Use code <strong>CRAFT10</strong> for 10% off (Demo Store)
+    Free Delivery on orders ₹500+ | Use code <strong>CRAFT10</strong> for 10% off (Demo Store)
   </div>
 
   <header class="app-header">
@@ -35,7 +35,7 @@
         </button>
 
         <button type="button" id="wishlist-filter-btn" class="nav-action-btn" aria-pressed="false" title="View Wishlist">
-          <span aria-hidden="true">♥</span>
+          <span aria-hidden="true">Saved</span>
           <span id="wishlist-count" class="mono count-pill">0</span>
         </button>
 
@@ -61,7 +61,7 @@
     <!-- Storefront Hero Banner -->
     <section class="hero-banner">
       <div class="hero-copy">
-        <span class="kicker mono">NEW SEASON COLLECTION • PROJECT 05</span>
+        <span class="kicker mono">NEW SEASON COLLECTION | PROJECT 05</span>
         <h1>Upgrade Your Daily Workspace</h1>
         <p>Curated desk gear, precision stationery, and USB-C essentials engineered for clean setups.</p>
         <div class="hero-cta-row">
@@ -75,7 +75,7 @@
           <span>Free Express Delivery</span>
         </div>
         <div class="trust-card">
-          <strong class="mono">4.8 ★</strong>
+          <strong class="mono">4.8 *</strong>
           <span>Average Store Rating</span>
         </div>
         <div class="trust-card">
@@ -111,7 +111,7 @@
   </main>
 
   <footer class="app-footer">
-    <p>CraftDesk E-Commerce Demo • Built with Semantic HTML5, CSS Grid &amp; Vanilla JS</p>
+    <p>CraftDesk E-Commerce Demo | Built with Semantic HTML5, CSS Grid &amp; Vanilla JS</p>
   </footer>
 
   <!-- Slide-Over Shopping Cart Drawer -->
@@ -125,7 +125,7 @@
         </div>
         <div class="drawer-head-actions">
           <button type="button" id="clear-cart-btn" class="btn-clear" disabled>Clear</button>
-          <button type="button" class="icon-btn" data-close-cart aria-label="Close cart">✕</button>
+          <button type="button" class="icon-btn" data-close-cart aria-label="Close cart">X</button>
         </div>
       </div>
 
@@ -195,7 +195,7 @@
   <dialog id="quickview-dialog" class="modal-dialog" aria-labelledby="qv-title">
     <div class="dialog-header">
       <span id="qv-cat" class="product-cat mono">Category</span>
-      <button type="button" id="qv-close" class="icon-btn" aria-label="Close quick view">✕</button>
+      <button type="button" id="qv-close" class="icon-btn" aria-label="Close quick view">X</button>
     </div>
     <div class="qv-body">
       <div id="qv-art" class="qv-art"></div>
@@ -217,10 +217,10 @@
   <dialog id="checkout-dialog" class="modal-dialog" aria-labelledby="dialog-title">
     <div class="dialog-header">
       <div>
-        <p class="kicker mono">DEMONSTRATION ONLY • NO PAYMENT TAKEN</p>
+        <p class="kicker mono">DEMONSTRATION ONLY | NO PAYMENT TAKEN</p>
         <h3 id="dialog-title">Order Summary Preview</h3>
       </div>
-      <button type="button" id="close-dialog" class="icon-btn" aria-label="Close checkout preview">✕</button>
+      <button type="button" id="close-dialog" class="icon-btn" aria-label="Close checkout preview">X</button>
     </div>
 
     <div id="dialog-body">
@@ -268,7 +268,7 @@
     </div>
 
     <div id="dialog-success" class="dialog-success" hidden>
-      <div class="success-badge" aria-hidden="true">✓</div>
+      <div class="success-badge" aria-hidden="true">OK</div>
       <h4>Demo Order Placed!</h4>
       <p id="demo-order-id" class="mono order-id"></p>
       <p class="demo-notice">Saved to your local Demo Order History. No real payment was processed.</p>
@@ -283,7 +283,7 @@
         <p class="kicker mono">LOCALSTORAGE ORDER LOG</p>
         <h3 id="orders-title">Demo Order History</h3>
       </div>
-      <button type="button" id="orders-close" class="icon-btn" aria-label="Close order history">✕</button>
+      <button type="button" id="orders-close" class="icon-btn" aria-label="Close order history">X</button>
     </div>
     <div id="orders-list" class="orders-list"></div>
   </dialog>

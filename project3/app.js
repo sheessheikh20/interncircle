@@ -68,9 +68,7 @@
     }, 2500);
   }
 
-  // --------------------------------------------------------------------------
   // Billing Cycle Toggle (Monthly / Yearly)
-  // --------------------------------------------------------------------------
   function setPeriod(period) {
     currentPeriod = period;
 
@@ -94,8 +92,8 @@
     if (billingNote) {
       billingNote.textContent =
         period === "monthly"
-          ? "Billed monthly • Cancel anytime"
-          : "Billed annually • 20% discount applied";
+          ? "Billed monthly | Cancel anytime"
+          : "Billed annually | 20% discount applied";
     }
 
     Object.keys(buttons).forEach((key) => {
@@ -108,9 +106,7 @@
   buttons.monthly.addEventListener("click", () => setPeriod("monthly"));
   buttons.yearly.addEventListener("click", () => setPeriod("yearly"));
 
-  // --------------------------------------------------------------------------
   // Feature Comparison Accordion
-  // --------------------------------------------------------------------------
   if (compareToggle && comparePanel) {
     compareToggle.addEventListener("click", () => {
       const expanded = compareToggle.getAttribute("aria-expanded") === "true";
@@ -119,9 +115,7 @@
     });
   }
 
-  // --------------------------------------------------------------------------
   // Custom Payment Gateway Modal
-  // --------------------------------------------------------------------------
   function calculateTotal() {
     const extraSeatCost = currentPeriod === "monthly" ? 5 : 48;
     const subtotal = basePrice + (seats - 1) * extraSeatCost;
@@ -326,9 +320,7 @@
     URL.revokeObjectURL(url);
   });
 
-  // --------------------------------------------------------------------------
   // Dark / Light Theme Toggle
-  // --------------------------------------------------------------------------
   const savedTheme = localStorage.getItem(THEME_KEY);
   if (savedTheme === "light" || savedTheme === "dark") {
     root.setAttribute("data-theme", savedTheme);

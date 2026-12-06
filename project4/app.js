@@ -23,9 +23,7 @@
   let unit = "C";
   let lastPayload = null;
 
-  // --------------------------------------------------------------------------
   // WMO Weather Code Map (Emoji-Free Labels + Icon Keys)
-  // --------------------------------------------------------------------------
   const WEATHER_CODES = {
     0: { label: "Clear", icon: "sun" },
     1: { label: "Mainly Clear", icon: "sun" },
@@ -102,9 +100,7 @@
     return svg;
   }
 
-  // --------------------------------------------------------------------------
   // Temperature Conversion & Status Helpers
-  // --------------------------------------------------------------------------
   function formatTemp(celsius) {
     if (unit === "F") {
       return `${Math.round((celsius * 9) / 5 + 32)}°F`;
@@ -123,9 +119,7 @@
     searchBtn.textContent = isLoading ? "Loading..." : "Search";
   }
 
-  // --------------------------------------------------------------------------
   // Open-Meteo Fetch API Calls
-  // --------------------------------------------------------------------------
   async function findCity(name) {
     const url = `${GEOCODING_API}?count=1&name=${encodeURIComponent(name)}`;
     let res;
@@ -169,9 +163,7 @@
     return res.json();
   }
 
-  // --------------------------------------------------------------------------
   // Render Current Weather & 5-Day Forecast (Safe DOM + textContent)
-  // --------------------------------------------------------------------------
   function renderWeather(city, weather) {
     lastPayload = { city, weather };
     const cur = weather.current;
@@ -273,9 +265,7 @@
     forecastHeading.hidden = false;
   }
 
-  // --------------------------------------------------------------------------
   // Recent / Quick Cities in LocalStorage
-  // --------------------------------------------------------------------------
   function getRecentCities() {
     try {
       const parsed = JSON.parse(localStorage.getItem(RECENT_KEY));
@@ -307,9 +297,7 @@
     });
   }
 
-  // --------------------------------------------------------------------------
   // Search & Geolocation Flows
-  // --------------------------------------------------------------------------
   async function loadCityWeather(rawName) {
     const name = rawName.trim();
     if (!name) {
@@ -374,9 +362,7 @@
     );
   });
 
-  // --------------------------------------------------------------------------
   // °C / °F Unit Toggle & Theme Toggle
-  // --------------------------------------------------------------------------
   function setUnit(nextUnit) {
     unit = nextUnit;
     unitCBtn.classList.toggle("active", unit === "C");
@@ -406,9 +392,7 @@
     );
   });
 
-  // --------------------------------------------------------------------------
   // Startup: Render Quick Cities & Load Last Searched City
-  // --------------------------------------------------------------------------
   renderQuickCities();
   const savedCity = localStorage.getItem(LAST_CITY_KEY) || "Pune";
   loadCityWeather(savedCity);
